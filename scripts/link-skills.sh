@@ -46,7 +46,7 @@ fi
 
 for DEST in "${DESTS[@]}"; do
   if [ -L "$DEST" ]; then
-    resolved="$(python3 -c 'import os,sys; print(os.path.realpath(sys.argv[1]))' "$DEST")"
+    resolved="$(cd "$DEST" 2>/dev/null && pwd -P || readlink "$DEST")"
     case "$resolved" in
       "$REPO"|"$REPO"/*)
         echo "error: $DEST is a symlink into this repo ($resolved)." >&2
@@ -87,3 +87,6 @@ for DEST in "${DESTS[@]}"; do
     esac
   done
 done
+
+# Hooks ride along so one command syncs everything.
+"$REPO/scripts/link-hooks.sh"

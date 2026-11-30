@@ -2,6 +2,14 @@
 name: sync-repo
 description: Sync the local checkout with the remote and get the dev environment ready to build and test.
 disable-model-invocation: true
+allowed-tools: Bash(git status --short)
+hooks:
+  PreToolUse:
+    - matcher: "Edit|Write"
+      hooks:
+        - type: command
+          command: |
+            jq -r '.tool_input.file_path // ""' | grep -qE '(^|/)\.gitignore$' && { echo "Blocked: never edit .gitignore. Use .git/info/exclude instead." >&2; exit 2; } || exit 0
 ---
 
 # Sync repo
