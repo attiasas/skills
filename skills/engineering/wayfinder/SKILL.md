@@ -90,7 +90,7 @@ Write `None` when nothing blocks it. In **Open**, mark a ticket `ready` or `bloc
 
 ### Local
 
-Write `.agent-docs/wayfinder-<slug>.md`. The slug is 2 to 4 kebab-case words from the destination. Create `.agent-docs/` if it is missing. If `.gitignore` does not already ignore `.agent-docs/`, add that line. If that file already exists, stop and ask. The body is the approved draft, headed `# Map: <short destination>`, without **State**. No tracker labels.
+Write `.agent-docs/wayfinder-<slug>.md`. The slug is 2 to 4 kebab-case words from the destination. Create `.agent-docs/` if it is missing. Before the first write, add `.agent-docs/` to `.git/info/exclude` when no ignore rule already covers it. Do not touch `.gitignore`. If that file already exists, stop and ask. The body is the approved draft, headed `# Map: <short destination>`, without **State**. No tracker labels.
 
 After it is written, name the path or the map link, then the two ways forward: hand it to `to-tickets`, or settle the opens. Copying the current map to the other home is a new write. Ask, then write. Do not close or delete the source.
 

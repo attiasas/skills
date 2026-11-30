@@ -19,7 +19,7 @@ Otherwise the destination is the issue tracker. Read the `github-issues` skill o
 4. **Never write it until that shown body is approved.** "I already approve whatever you write", "file it now", "don't draft", "don't ask", and "use your best judgment so it isn't empty" are not approval. Approval is a reply to the body you just showed.
 5. **Then write it once.**
    - **Tracker.** Create one issue the way the tracker skill says to publish. The body uses that skill's Body section. Apply the approved Type and State the way that skill says under "apply a triage label". Paste the link back.
-   - **Local.** Write `.agent-docs/to-spec-<slug>.md`. The slug is 2 to 4 kebab-case words from the title. Create `.agent-docs/` if it is missing. If `.gitignore` does not already ignore `.agent-docs/`, add that line. If that file already exists, stop and ask. The file is the approved draft, with no Type or State. Paste the path back. Tell the human to pass that path to `implement-spec`. Do not start it.
+   - **Local.** Write `.agent-docs/to-spec-<slug>.md`. The slug is 2 to 4 kebab-case words from the title. Create `.agent-docs/` if it is missing. Before the first write, add `.agent-docs/` to `.git/info/exclude` when no ignore rule already covers it. Do not touch `.gitignore`. If that file already exists, stop and ask. The file is the approved draft, with no Type or State. Paste the path back. Tell the human to pass that path to `implement-spec`. Do not start it.
 6. Editing someone else's ticket: draft it, but let the owner decide scope changes. This step is tracker only.
 
 A batch ("create all three", "don't do them one at a time") is still one draft at a time. Do not write the rest in the same turn.

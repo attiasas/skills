@@ -36,3 +36,7 @@ description: What it does and when to use it.
 ## Out of scope for this repo
 
 Do not copy another author's skill text into here. Write original instructions, even when the workflow idea came from somewhere else.
+
+## Git hygiene
+
+Never edit `.gitignore` or commit plan/design docs (anything under `.agent-docs/` or `.agent-research/`). Hide them with `.git/info/exclude`.

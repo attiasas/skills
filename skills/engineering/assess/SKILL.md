@@ -12,7 +12,7 @@ There is no review panel and no vote. `codebase-design` already runs fresh agent
 
 Use its words: module, interface, seam, adapter. Not component, service, API, or boundary.
 
-Everything this skill writes goes under `.agent-docs/assess-<slug>/`, where the slug is 2 to 4 kebab-case words from the change. Create the directory if it is missing. If `.gitignore` does not already ignore `.agent-docs/`, add that line.
+Everything this skill writes goes under `.agent-docs/assess-<slug>/`, where the slug is 2 to 4 kebab-case words from the change. Create the directory if it is missing. Before the first write, add `.agent-docs/` to `.git/info/exclude` when no ignore rule already covers it. Do not touch `.gitignore`.
 
 ## 1. Gather
 

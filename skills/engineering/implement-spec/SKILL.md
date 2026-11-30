@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Take a spec from validation through review. Task branches hold the work until the human has seen the HTML summary and chosen to commit. That choice updates the integration branch. Open a pull request when the human asks, and only after that commit. Do not merge the pull request, close a ticket, or move a ticket's status in this session.
 
-Everything this skill writes, apart from code, goes under `.agent-docs/implement-spec-<slug>/`, where the slug is 2 to 4 kebab-case words from the spec. Create the directory if it is missing. If `.gitignore` does not already ignore `.agent-docs/`, add that line.
+Everything this skill writes, apart from code, goes under `.agent-docs/implement-spec-<slug>/`, where the slug is 2 to 4 kebab-case words from the spec. Create the directory if it is missing. Before the first write, add `.agent-docs/` to `.git/info/exclude` when no ignore rule already covers it. Do not touch `.gitignore`.
 
 Start every subagent with a fresh context window. Talk to subagents through pointers (`spec.md`, `hld.md`, `plan.md`, research notes, commits) and leave out text those files already hold. Use the model the human named. Otherwise use the default model.
 

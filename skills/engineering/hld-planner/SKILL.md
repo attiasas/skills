@@ -10,7 +10,7 @@ The human brings an idea that is too big or too vague to build. Clear the fog wi
 
 This skill finishes in one session. When the open items are a route of decisions to settle later, tell the human to run `wayfinder` and stop. Do not draft that map here.
 
-Everything this skill writes goes under `.agent-docs/hld-planner-<slug>/`, where the slug is 2 to 4 kebab-case words from the idea. Create the directory if it is missing. If `.gitignore` does not already ignore `.agent-docs/`, add that line.
+Everything this skill writes goes under `.agent-docs/hld-planner-<slug>/`, where the slug is 2 to 4 kebab-case words from the idea. Create the directory if it is missing. Before the first write, add `.agent-docs/` to `.git/info/exclude` when no ignore rule already covers it. Do not touch `.gitignore`.
 
 ## 1. Assess
 
