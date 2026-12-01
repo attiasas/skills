@@ -38,6 +38,12 @@ State the size and the fact that decided it:
 - **Small.** One module changes, no schema change, no contract change (API, event, file format), and no scale or latency target.
 - **Large.** Anything else, including a change that touches two or more modules, services, or top-level areas.
 
+Then decide **manual acceptance** and state the fact that decided it. It is **required** when any of these holds, and **skipped** otherwise (a small, internal, reversible change). Say that it is skipped:
+
+- The change is large.
+- It is user-facing: a person or caller sees or runs it (UI, CLI output, API response, file or message format).
+- It is risky: a schema or data migration, security or permissions, concurrency, a public contract, a flag or rollout, or anything that cannot be undone.
+
 ## 3. HLD (large only)
 
 A large change needs an approved HLD before a plan. Skip this step for a small change.
@@ -51,7 +57,7 @@ Show the HLD path and a short summary. Apply the human's edits. Continue only af
 
 When `plan.md` was provided, check that every acceptance criterion and every validation maps to a task and that it agrees with `hld.md`. Fix the gaps and say what you changed.
 
-Otherwise write `plan.md` from [plan-template.md](plan-template.md), built from `spec.md` and `hld.md`. Show the path and a one-line summary per task, then continue. Do not wait.
+Otherwise write `plan.md` from [plan-template.md](plan-template.md), built from `spec.md` and `hld.md`. When manual acceptance is required, add a **Manual acceptance tests** section with one Gherkin scenario per acceptance criterion or validation that a person or caller can observe, in the form [summary-guide.md](summary-guide.md) gives. When the plan was provided, add the section when it is missing. Show the path and a one-line summary per task, then continue. Do not wait.
 
 The plan's tasks and their `Blocked by` lines are the **task graph**. The **frontier** is the set of tasks whose blockers are all done. When the input has tickets, each ticket maps to one or more tasks.
 
@@ -78,7 +84,7 @@ When every task has reported done, review the combined diff against the base bra
 
 - **Code review.** Always. Call the `code-review` skill with the base branch as the fixed point and `spec.md` as the spec.
 - **Expert review.** When the diff touches a lens that a generalist reviewer would miss, such as security, data migration, concurrency, performance, or a public contract. Dispatch one reviewer subagent per lens with the diff range, `spec.md`, and `hld.md`.
-- **QA.** When the spec has behaviour a user or caller can observe. Dispatch a QA subagent that checks each acceptance criterion and each validation end to end, beyond the unit tests: run the app, the CLI, or the integration suite. It reports pass or fail per criterion and per validation, with the command and the output.
+- **QA.** When the spec has behaviour a user or caller can observe, and always when manual acceptance is required. Dispatch a QA subagent that checks each acceptance criterion and each validation end to end, beyond the unit tests: run the app, the CLI, or the integration suite. When manual acceptance is required, it also runs every planned manual scenario itself and reports pass or fail per scenario, with the command and the output. A scenario it cannot run (a real device, a third-party console, a production-like environment) is a `gap` handed to the human, with the reason. A required scenario that was neither run nor handed over is an Important finding. It reports pass or fail per criterion and per validation, with the command and the output.
 
 Every review answers four **definition-of-done** questions, and each reviewer reports a verdict and its evidence per question:
 
@@ -89,7 +95,7 @@ Every review answers four **definition-of-done** questions, and each reviewer re
 
 Wait for every reviewer you dispatched. Fix Critical and Important findings and QA failures in a fresh **implementer subagent** on the task branch the finding belongs to. Do not merge into the integration branch. Each fix that changes behaviour or the plan is a deviation (step 6.4). Re-run the reviews that raised findings until none is Critical or Important. Write Minor findings you did not fix into `testing.md`.
 
-Write `testing.md`: tests added, suites run and their results, the QA result per acceptance criterion and per validation, the review verdicts, and any known gaps. Write the full output of every command you run to `.agent-docs/implement-spec-<slug>/evidence/<id>.log`; the summary links it. A check outside the automated suite is a manual test. Record each one as a Gherkin scenario (see step 8), then: the spec item it validates, the directory, the command or the steps, what pass looks like, who ran it, the result, and the output.
+Write `testing.md`: tests added, suites run and their results, the QA result per acceptance criterion and per validation, the review verdicts, and any known gaps. Write the full output of every command you run to `.agent-docs/implement-spec-<slug>/evidence/<id>.log`; the summary links it. A check outside the automated suite is a manual test, and every planned manual scenario is one. Record each one as a Gherkin scenario (see step 8), then: the spec item it validates, the directory, the command or the steps, what pass looks like, who ran it, the result, and the output.
 
 ## 8. Summary, then commit
 
@@ -104,7 +110,7 @@ Sections, in order. Overview and Validations are open. Spec and Implementation a
 - **Validations.** Manual acceptance tests first, each a Gherkin scenario with prepared setup and the fewest steps. Then, collapsed, automated validations, test suites, and reviews.
 - **Implementation.** Tasks and the Changes triage (`planned`, `deviation`, `review fix`). A row with spec `none` stays.
 
-There is no Metrics section: each count sits in its section and is measured by a command or counted from rows. Every path, branch, commit, ticket, and test is a link. A fail or a gap anywhere means step 7 is not finished. Go back and fix it before asking.
+There is no Metrics section: each count sits in its section and is measured by a command or counted from rows. Every path, branch, commit, ticket, and test is a link. A fail or a gap anywhere means step 7 is not finished, except a manual scenario handed to the human with its reason, which stays on the page as a gap in "Needs your attention". Go back and fix it before asking.
 
 Open the built `summary.html` with `open` and give the path in chat. There is no server.
 
@@ -154,6 +160,8 @@ Post on the parent: the source issue, or the parent the input names. With severa
 | "QA passed, skip the page." | Step 8 runs every time. Open the page and wait. |
 | "The diff is small, so skip the counts." | Measure every count on the page. |
 | "QA tried it, so there is no manual test to write down." | A check outside the suite is a manual test. Record the spec item, the steps, and the output. |
+| "It is user-facing (or large, or risky), but the suite passes." | Manual acceptance is required. Plan the scenarios, run them in QA, and put them on the page. |
+| "Mark manual acceptance required, just to be safe." | Required only for large, user-facing, or risky. A small, internal, reversible change skips it, and you say so. |
 
 ## Red flags
 
@@ -172,6 +180,8 @@ Stop if you are about to:
 - Open the summary with an acceptance criterion or validation missing, or with evidence that is only a claim
 - Put a number on the page that you did not count from a command or from the rows
 - Print a path, branch, commit, or ticket on the page without a link to it
+- Skip manual acceptance on a large, user-facing, or risky change
+- Require manual acceptance on a small, internal, reversible change
 - Leave a manual test from `testing.md` off the page, or leave manual tests up when there are none
 - Treat a task-branch commit as the commit they accepted
 - Commit when they chose Adjust, or when they have not answered

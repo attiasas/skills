@@ -28,6 +28,19 @@ Each task is one implementer's work. It is small enough to finish and verify on 
 
 ...
 
+## Manual acceptance tests
+
+Only when `SKILL.md` step 2 found manual acceptance required. Otherwise write "none (not required: <reason>)".
+
+One Gherkin scenario per criterion or validation a person or caller can observe, written as `summary-guide.md` describes.
+
+### M1: <behaviour>
+
+- Covers: AC1
+- Scenario: <Given / When / Then, concrete values>
+- Setup the agent does: <directory, build, seed data, process>
+- Who runs it: agent | human (<why the agent cannot>)
+
 ## Out of scope
 
 - <what this plan does not do>
